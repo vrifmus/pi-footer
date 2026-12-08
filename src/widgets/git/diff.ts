@@ -29,6 +29,7 @@ export const GitDiffWidget = defineWidget({
   icons: { emoji: "📈", nerd: "", text: "diff" },
   defaultStyle: { fg: "yellow", bg: "default", bold: false },
   render({ ctx, options, renderWidget }) {
+    if (!ctx.git.isRepo) return renderWidget("");
     return renderWidget(
       options.gitDiffMode === "compact"
         ? `(+${ctx.git.insertions},-${ctx.git.deletions})`

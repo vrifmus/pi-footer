@@ -2,6 +2,7 @@ import { visibleWidth } from "@earendil-works/pi-tui";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { configWithPreset, DEFAULT_CONFIG, normalizeConfig } from "../src/config.js";
+import { EMPTY_GIT_INFO } from "../src/git.js";
 import { renderStatuslines as renderStatuslinesFromStore } from "../src/render.js";
 import type { StatuslineData, WidgetEntry } from "../src/types.js";
 import { asyncCache } from "../src/cache.js";
@@ -17,9 +18,13 @@ const plainConfig = {
 } satisfies typeof DEFAULT_CONFIG;
 
 const originalHome = process.env.HOME;
+const originalUserProfile = process.env.USERPROFILE;
 
 afterEach(() => {
-  process.env.HOME = originalHome;
+  if (originalHome === undefined) delete process.env.HOME;
+  else process.env.HOME = originalHome;
+  if (originalUserProfile === undefined) delete process.env.USERPROFILE;
+  else process.env.USERPROFILE = originalUserProfile;
   asyncCache.clear();
 });
 
@@ -134,6 +139,24 @@ describe("renderStatusline", () => {
       "~/projects/pi-footer (main) +10/-4 ↑1 ↓0 • demo",
       renderStatuslines({ ...stock, terminal: plainConfig.terminal }, data, 100)[1],
     ]);
+  });
+
+  it("keeps the stock-git location free of Git counters outside repositories", () => {
+    process.env.HOME = process.platform === "win32" ? "/msys2/profile" : "c:/users/example";
+    process.env.USERPROFILE = "c:/users/example";
+    const config = {
+      ...configWithPreset(plainConfig, "stock-git"),
+      terminal: plainConfig.terminal,
+    };
+    const noGit = { ...data, git: EMPTY_GIT_INFO, sessionName: undefined };
+
+    expect(renderStatuslines(config, { ...noGit, cwd: "C:\\Users\\Example" }, 100)[0]).toBe("~");
+    expect(renderStatuslines(config, { ...noGit, cwd: "C:\\Users\\Example\\.pi" }, 100)[0]).toBe(
+      "~\\.pi",
+    );
+    expect(renderStatuslines(config, { ...noGit, cwd: "C:\\Users\\Example-2" }, 100)[0]).toBe(
+      "C:\\Users\\Example-2",
+    );
   });
 
   it("supports pi foreground colors", () => {

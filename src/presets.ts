@@ -385,7 +385,12 @@ export const PRESET_DEFINITIONS = {
         entry.type === "git-branch"
           ? [
               entry,
-              widget("git-diff", { icon: " ", fg: "pi:dim", gitDiffMode: "plain" }),
+              widget("git-diff", {
+                icon: " ",
+                fg: "pi:dim",
+                gitDiffMode: "plain",
+                hideWhenEmpty: true,
+              }),
               widget("git-ahead-behind", { icon: " ", fg: "pi:dim", hideWhenEmpty: true }),
             ]
           : [entry],

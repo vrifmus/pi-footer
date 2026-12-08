@@ -1,3 +1,4 @@
+import { homedir } from "node:os";
 import { basename, sep } from "node:path";
 
 import { defineWidget } from "../types.js";
@@ -80,9 +81,10 @@ function shortenPath(path: string, maxSegments: number) {
 }
 
 function fullHomePath(path: string) {
-  const home = process.env.HOME;
-  if (!home || !isPathInsideHome(path, home)) return path;
-  return `~${path.slice(home.length)}`;
+  const home = [process.env.HOME, homedir()].find(
+    (candidate) => candidate && isPathInsideHome(path, candidate),
+  );
+  return home ? `~${path.slice(home.length)}` : path;
 }
 
 function fishStylePath(path: string, segmentLength: number) {
@@ -102,6 +104,10 @@ function fishStylePath(path: string, segmentLength: number) {
 }
 
 function isPathInsideHome(path: string, home: string) {
+  if (/^(?:[a-z]:[\\/]|[\\/]{2})/i.test(path)) {
+    path = path.replaceAll("\\", "/").toLowerCase();
+    home = home.replaceAll("\\", "/").toLowerCase();
+  }
   if (path === home) return true;
   const next = path[home.length];
   return path.startsWith(home) && (next === "/" || next === "\\");
