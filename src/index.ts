@@ -21,6 +21,7 @@ import {
 } from "./extension-statuses.js";
 import { EMPTY_GIT_INFO, getGitInfo, hasEnabledGitWidgets, loadGitInfo } from "./git.js";
 import { collectSessionMetrics, collectTurnMetrics } from "./metrics.js";
+import { PRESET_DEFINITIONS } from "./presets.js";
 import { renderStatuslines } from "./render.js";
 import { isRecord, type GitInfo, type StatuslineConfig, type StatuslineData } from "./types.js";
 import { openStatuslineConfigUi } from "./ui.js";
@@ -243,7 +244,7 @@ async function handleArgs(
   }
 
   ctx.ui.notify(
-    "Usage: /footer [on|off|reset|preset compact|default|powerline|powerline-bright|powerline-blocks|powerline-mono|git-heavy|pi-footer|demo|demo-standard]",
+    `Usage: /footer [on|off|reset|preset ${Object.keys(PRESET_DEFINITIONS).join("|")}]`,
     "warning",
   );
   return true;

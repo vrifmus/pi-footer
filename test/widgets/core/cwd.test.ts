@@ -110,10 +110,12 @@ describe("CwdWidget", () => {
   it("preserves edge path formatting behavior", () => {
     process.env.HOME = "/Users/example";
 
+    const fish = cwd({ raw: true, cwdDisplayStyle: "fish", segments: 1 });
+
     expect(cwd({ raw: true }).render(ctx({ cwd: "/" }))).toBe("/");
-    expect(
-      cwd({ raw: true, cwdDisplayStyle: "fish", segments: 1 }).render(ctx({ cwd: "/a/b/c" })),
-    ).toBe("/a/b/c");
+    expect(fish.render(ctx({ cwd: "/alpha/beta/gamma" }))).toBe("/a/b/gamma");
+    expect(fish.render(ctx({ cwd: "\\alpha\\beta\\gamma" }))).toBe("\\a/b/gamma");
+    expect(fish.render(ctx({ cwd: "alpha/beta/gamma" }))).toBe("a/b/gamma");
   });
 
   it("normalizes config through metadata", () => {

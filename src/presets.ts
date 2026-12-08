@@ -378,6 +378,20 @@ export const PRESET_DEFINITIONS = {
     terminal: FULL_WIDTH,
     lines: demoLines("default", "compact", "git-heavy"),
   },
+  "stock-git": {
+    ...BASE_PRESET_DEFINITIONS["pi-footer"],
+    lines: BASE_PRESET_DEFINITIONS["pi-footer"].lines.map((line) =>
+      line.flatMap((entry) =>
+        entry.type === "git-branch"
+          ? [
+              entry,
+              widget("git-diff", { icon: " ", fg: "pi:dim", gitDiffMode: "plain" }),
+              widget("git-ahead-behind", { icon: " ", fg: "pi:dim", hideWhenEmpty: true }),
+            ]
+          : [entry],
+      ),
+    ),
+  },
 } satisfies Record<string, PresetDefinition>;
 
 export type Preset = keyof typeof PRESET_DEFINITIONS;

@@ -92,7 +92,7 @@ function fishStylePath(path: string, segmentLength: number) {
   const pathParts = hasHomePrefix ? parts.slice(1) : parts;
   if (pathParts.length <= 1) return normalized || sep;
 
-  const prefix = hasHomePrefix ? "~/" : normalized.startsWith(sep) ? sep : "";
+  const prefix = hasHomePrefix ? "~/" : (normalized.match(/^[\\/]/)?.[0] ?? "");
   const abbreviated = pathParts.map((part, index) =>
     index === pathParts.length - 1
       ? part

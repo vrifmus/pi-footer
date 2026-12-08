@@ -124,6 +124,18 @@ describe("renderStatusline", () => {
     expect(linesWithCache[1]).toContain("↑12k ↓6.8k R533k W1.2k CH60.0% $0.123 25%/100k");
   });
 
+  it("adds only the Git counters next to the branch in the stock-git preset", () => {
+    process.env.HOME = "/Users/example";
+    const stock = configWithPreset(plainConfig, "pi-footer");
+    const stockGit = configWithPreset(plainConfig, "stock-git");
+    const rendered = renderStatuslines({ ...stockGit, terminal: plainConfig.terminal }, data, 100);
+
+    expect(rendered).toEqual([
+      "~/projects/pi-footer (main) +10/-4 ↑1 ↓0 • demo",
+      renderStatuslines({ ...stock, terminal: plainConfig.terminal }, data, 100)[1],
+    ]);
+  });
+
   it("supports pi foreground colors", () => {
     expect(
       renderStatusline(

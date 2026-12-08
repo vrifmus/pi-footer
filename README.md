@@ -96,6 +96,7 @@ Presets are starting points. After applying one, you can edit lines, widgets, se
 | `pi-footer` | Default pi-like footer | Dimmed with pi theme colors; uses full cwd, bracketed branch, session name, pi-style token/cost/cache formatting, context percentage/window, subscription marker, and right-aligned model/thinking. |
 | `demo` | Preset gallery | Demo preset combines `pi-footer` and **powerline** presets. |
 | `demo-standard` | Standard preset gallery | Demo preset for the standard non-powerline presets. |
+| `stock-git` | Штатный вид Pi с Git-счётчиками | Как `pi-footer`, но рядом с веткой видны строки незакоммиченного diff (`+42/-10`) и отклонение от upstream (`↑2 ↓0`). |
 
 **demo preset:**
 
